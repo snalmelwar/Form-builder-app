@@ -76,7 +76,7 @@ func CreateForm(formData entity.FormData) (entity.FormData, error) {
 		log.Fatal(err)
 		return entity.FormData{}, err
 	}
-	fmt.Println(res.InsertedID)
+	formData.ID = res.InsertedID.(primitive.ObjectID)
 	return formData, nil
 }
 

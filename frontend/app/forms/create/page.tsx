@@ -45,7 +45,7 @@ export default function CreateFormPage() {
     }
 
     try {
-      await createForms({
+      const createdForm = await createForms({
         title,
         description,
         questions,
@@ -53,7 +53,11 @@ export default function CreateFormPage() {
         createdTime: new Date(),
         isDraft,
       });
-      router.push('/forms');
+      if (isDraft) {
+        router.push(`/drafts/${createdForm._id}`);
+      } else {
+        router.push(`/forms/${createdForm._id}`);
+      }
     } catch (err: any) {
       setErrorMessage('Error: ' + err.message);
     }
